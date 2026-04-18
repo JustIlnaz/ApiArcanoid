@@ -119,37 +119,6 @@ namespace TestWebApi321.Migrations
                     b.ToTable("Logins");
                 });
 
-            modelBuilder.Entity("TestWebApi321.Models.Session", b =>
-                {
-                    b.Property<int>("id_Session")
-                        .ValueGeneratedOnAdd()
-                        .HasColumnType("integer");
-
-                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<int>("id_Session"));
-
-                    b.Property<DateTime>("CreatedAt")
-                        .HasColumnType("timestamp with time zone");
-
-                    b.Property<DateTime>("ExpiresAt")
-                        .HasColumnType("timestamp with time zone");
-
-                    b.Property<bool>("IsActive")
-                        .HasColumnType("boolean");
-
-                    b.Property<string>("Token")
-                        .IsRequired()
-                        .HasColumnType("text");
-
-                    b.Property<int>("id_User")
-                        .HasColumnType("integer");
-
-                    b.HasKey("id_Session");
-
-                    b.HasIndex("id_User");
-
-                    b.ToTable("Sessions");
-                });
-
             modelBuilder.Entity("TestWebApi321.Models.Skin", b =>
                 {
                     b.Property<int>("id_Skin")
@@ -279,17 +248,6 @@ namespace TestWebApi321.Migrations
                     b.HasOne("TestWebApi321.Models.User", "User")
                         .WithMany()
                         .HasForeignKey("User_id")
-                        .OnDelete(DeleteBehavior.Cascade)
-                        .IsRequired();
-
-                    b.Navigation("User");
-                });
-
-            modelBuilder.Entity("TestWebApi321.Models.Session", b =>
-                {
-                    b.HasOne("TestWebApi321.Models.User", "User")
-                        .WithMany()
-                        .HasForeignKey("id_User")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
 

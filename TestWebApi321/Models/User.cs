@@ -12,5 +12,6 @@ namespace TestWebApi321.Models
         public int HighScore { get; set; } = 0;
         public DateTime CreatedAt { get; set; } = DateTime.UtcNow;
         public DateTime LastPlayedAt { get; set; } = DateTime.UtcNow;
+        public int Role_id { get; set; } = 0;
     }
 }

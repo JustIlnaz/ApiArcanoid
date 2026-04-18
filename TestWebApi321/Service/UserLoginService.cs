@@ -10,10 +10,12 @@ namespace TestWebApi321.Service
     public class UserLoginService : IUsersLoginsService
     {
         private readonly ContextDb _context;
+        private readonly ILogger<UserLoginService> _logger;
 
-        public UserLoginService(ContextDb context)
+        public UserLoginService(ContextDb context, ILogger<UserLoginService> logger)
         {
             _context = context;
+            _logger = logger;
         }
 
         public async Task<IActionResult> LoginAsync(LoginRequest request)
@@ -43,8 +45,9 @@ namespace TestWebApi321.Service
                     userName = login.User.Name
                 });
             }
-            catch
+            catch (Exception ex)
             {
+                _logger.LogError(ex, "Login failed");
                 return new BadRequestObjectResult(new
                 {
                     success = false,
@@ -58,7 +61,19 @@ namespace TestWebApi321.Service
         {
             try
             {
-                var existingLogin = await _context.Logins.FirstOrDefaultAsync(l => l.LoginT == newUser.Username);
+                if (newUser == null || string.IsNullOrWhiteSpace(newUser.Username) || string.IsNullOrWhiteSpace(newUser.Password))
+                {
+                    return new BadRequestObjectResult(new
+                    {
+                        success = false,
+                        status = false,
+                        message = "Username and password are required"
+                    });
+                }
+
+                var username = newUser.Username.Trim();
+
+                var existingLogin = await _context.Logins.FirstOrDefaultAsync(l => l.LoginT == username);
                 if (existingLogin != null)
                 {
                     return new BadRequestObjectResult(new
@@ -69,21 +84,28 @@ namespace TestWebApi321.Service
                     });
                 }
 
+                await using var tx = await _context.Database.BeginTransactionAsync();
+
                 var user = new User()
                 {
-                    Name = newUser.Username,
+                    Name = username,
                     Description = ""
                 };
 
+                await _context.Users.AddAsync(user);
+                await _context.SaveChangesAsync();
+
                 var login = new Login()
                 {
-                    User = user,
+                    User_id = user.id_User,
                     Password = newUser.Password,
-                    LoginT = newUser.Username
+                    LoginT = username
                 };
 
-                await _context.AddAsync(login);
+                await _context.Logins.AddAsync(login);
                 await _context.SaveChangesAsync();
+
+                await tx.CommitAsync();
 
                 return new OkObjectResult(new
                 {
@@ -94,8 +116,9 @@ namespace TestWebApi321.Service
                     message = "User registered successfully"
                 });
             }
-            catch
+            catch (Exception ex)
             {
+                _logger.LogError(ex, "Registration failed");
                 return new BadRequestObjectResult(new
                 {
                     success = false,
@@ -116,8 +139,9 @@ namespace TestWebApi321.Service
                     status = true
                 });
             }
-            catch
+            catch (Exception ex)
             {
+                _logger.LogError(ex, "Failed to get users");
                 return new BadRequestObjectResult(new
                 {
                     status = false,
