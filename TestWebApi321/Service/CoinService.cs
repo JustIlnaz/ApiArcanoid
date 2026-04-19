@@ -132,7 +132,6 @@ namespace TestWebApi321.Service
                     id_User = gameSession.id_User,
                     Amount = coinsEarned,
                     TransactionType = "game_reward",
-                    Description = $"Награда за игру. Собрано монет: {coinsCollected}, Уровень: {levelReached}, Очки: {score}",
                     BalanceAfter = user.Coins
                 };
 
@@ -154,7 +153,7 @@ namespace TestWebApi321.Service
             }
         }
 
-        public async Task<bool> AddCoinsInternalAsync(int userId, long amount, string transactionType, string description)
+        public async Task<bool> AddCoinsInternalAsync(int userId, long amount, string transactionType)
         {
             try
             {
@@ -169,7 +168,6 @@ namespace TestWebApi321.Service
                     id_User = userId,
                     Amount = amount,
                     TransactionType = transactionType,
-                    Description = description,
                     BalanceAfter = user.Coins
                 };
 
@@ -184,7 +182,7 @@ namespace TestWebApi321.Service
             }
         }
 
-        public async Task<bool> RemoveCoinsInternalAsync(int userId, long amount, string description)
+        public async Task<bool> RemoveCoinsInternalAsync(int userId, long amount)
         {
             try
             {
@@ -199,7 +197,6 @@ namespace TestWebApi321.Service
                     id_User = userId,
                     Amount = -amount,
                     TransactionType = "purchase",
-                    Description = description,
                     BalanceAfter = user.Coins
                 };
 

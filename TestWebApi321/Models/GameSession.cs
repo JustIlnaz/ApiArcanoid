@@ -1,5 +1,4 @@
 using System.ComponentModel.DataAnnotations;
-using System.ComponentModel.DataAnnotations.Schema;
 
 namespace TestWebApi321.Models
 {
@@ -7,10 +6,7 @@ namespace TestWebApi321.Models
     {
         [Key]
         public int id_GameSession { get; set; }
-
-        [ForeignKey("User")]
         public int id_User { get; set; }
-        public User User { get; set; }
 
         public int Score { get; set; }
         public DateTime StartedAt { get; set; } = DateTime.UtcNow;

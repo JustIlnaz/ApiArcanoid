@@ -33,7 +33,6 @@ namespace TestWebApi321.Service
                     {
                         id = s.id_Skin,
                         name = s.Name,
-                        description = s.Description,
                         price = s.Price,
                         imageUrl = s.ImageUrl,
                         rarityLevel = s.RarityLevel,
@@ -71,7 +70,6 @@ namespace TestWebApi321.Service
                         userSkinId = us.id_UserSkin,
                         skinId = us.id_Skin,
                         name = us.Skin.Name,
-                        description = us.Skin.Description,
                         imageUrl = us.Skin.ImageUrl,
                         rarityLevel = us.Skin.RarityLevel,
                         rarity = GetRarityName(us.Skin.RarityLevel),
@@ -113,8 +111,7 @@ namespace TestWebApi321.Service
                         status = false
                     });
 
-                var coinRemoved = await _coinService.RemoveCoinsInternalAsync(userId, skin.Price, 
-                    $"Покупка скина: {skin.Name}");
+                var coinRemoved = await _coinService.RemoveCoinsInternalAsync(userId, skin.Price);
                 if (!coinRemoved)
                     return new BadRequestObjectResult(new { error = "Не удалось совершить покупку", status = false });
 

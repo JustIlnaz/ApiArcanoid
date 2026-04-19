@@ -88,8 +88,7 @@ namespace TestWebApi321.Service
 
                 var user = new User()
                 {
-                    Name = username,
-                    Description = ""
+                    Name = username
                 };
 
                 await _context.Users.AddAsync(user);
