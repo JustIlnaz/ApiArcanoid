@@ -50,7 +50,7 @@ namespace TestWebApi321.Controllers
             if (userId <= 0)
                 return BadRequest(new { error = "UserId не передан", status = false });
 
-            return await _coinService.CompleteGameSessionAsync(request.GameSessionId, request.Score, request.LevelReached);
+            return await _coinService.CompleteGameSessionAsync(request.GameSessionId, request.Score, request.LevelReached, request.CoinsCollected);
         }
     }
 
@@ -59,6 +59,7 @@ namespace TestWebApi321.Controllers
         public int GameSessionId { get; set; }
         public int Score { get; set; }
         public int LevelReached { get; set; }
+        public int CoinsCollected { get; set; }
     }
 }
 

@@ -7,6 +7,6 @@ namespace TestWebApi321.Interfaces
         Task<IActionResult> GetBalanceAsync(int userId);
         Task<IActionResult> GetTransactionHistoryAsync(int userId, int limit = 50);
         Task<IActionResult> StartGameSessionAsync(int userId);
-        Task<IActionResult> CompleteGameSessionAsync(int gameSessionId, int score, int levelReached);
+        Task<IActionResult> CompleteGameSessionAsync(int gameSessionId, int score, int levelReached, int coinsCollected);
     }
 }

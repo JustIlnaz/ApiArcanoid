@@ -96,18 +96,18 @@ namespace TestWebApi321.Service
             }
         }
 
-        public async Task<IActionResult> CompleteGameSessionAsync(int gameSessionId, int score, int levelReached)
+        public async Task<IActionResult> CompleteGameSessionAsync(int gameSessionId, int score, int levelReached, int coinsCollected)
         {
             try
             {
-                if (score < 0 || levelReached < 1)
+                if (score < 0 || levelReached < 1 || coinsCollected < 0)
                     return new BadRequestObjectResult(new { error = "Некорректные данные игры", status = false });
 
                 var gameSession = await _dbContext.GameSessions.FirstOrDefaultAsync(g => g.id_GameSession == gameSessionId);
                 if (gameSession == null)
                     return new NotFoundObjectResult(new { error = "Игровая сессия не найдена", status = false });
 
-                long coinsEarned = (long)(levelReached * 100 + (score / 10));
+                long coinsEarned = coinsCollected;
 
                 gameSession.Score = score;
                 gameSession.LevelReached = levelReached;
@@ -132,7 +132,7 @@ namespace TestWebApi321.Service
                     id_User = gameSession.id_User,
                     Amount = coinsEarned,
                     TransactionType = "game_reward",
-                    Description = $"Награда за игру. Уровень: {levelReached}, Очки: {score}",
+                    Description = $"Награда за игру. Собрано монет: {coinsCollected}, Уровень: {levelReached}, Очки: {score}",
                     BalanceAfter = user.Coins
                 };
 
