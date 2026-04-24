@@ -88,7 +88,8 @@ namespace TestWebApi321.Service
 
                 var user = new User()
                 {
-                    Name = username
+                    Name = username,
+                    Description = string.Empty
                 };
 
                 await _context.Users.AddAsync(user);
@@ -104,6 +105,33 @@ namespace TestWebApi321.Service
                 await _context.Logins.AddAsync(login);
                 await _context.SaveChangesAsync();
 
+                // Keep registration successful even if skin setup is temporarily broken.
+                try
+                {
+                    var defaultSkinId = await _context.Skins
+                        .OrderBy(s => s.id_Skin)
+                        .Select(s => (int?)s.id_Skin)
+                        .FirstOrDefaultAsync();
+
+                    if (defaultSkinId.HasValue)
+                    {
+                        var userSkin = new UserSkin
+                        {
+                            id_User = user.id_User,
+                            id_Skin = defaultSkinId.Value,
+                            IsEquipped = true,
+                            PurchasedAt = DateTime.UtcNow
+                        };
+
+                        await _context.UserSkins.AddAsync(userSkin);
+                        await _context.SaveChangesAsync();
+                    }
+                }
+                catch (Exception skinEx)
+                {
+                    _logger.LogWarning(skinEx, "User created, but default skin assignment failed for user {UserId}", user.id_User);
+                }
+
                 await tx.CommitAsync();
 
                 return new OkObjectResult(new
@@ -118,11 +146,12 @@ namespace TestWebApi321.Service
             catch (Exception ex)
             {
                 _logger.LogError(ex, "Registration failed");
+                var details = ex.InnerException?.Message ?? ex.Message;
                 return new BadRequestObjectResult(new
                 {
                     success = false,
                     status = false,
-                    message = "Registration failed"
+                    message = $"Registration failed: {details}"
                 });
             }
         }

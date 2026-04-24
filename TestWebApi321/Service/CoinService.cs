@@ -132,6 +132,7 @@ namespace TestWebApi321.Service
                     id_User = gameSession.id_User,
                     Amount = coinsEarned,
                     TransactionType = "game_reward",
+                    Description = $"Game session reward (session #{gameSessionId})",
                     BalanceAfter = user.Coins
                 };
 
@@ -168,6 +169,7 @@ namespace TestWebApi321.Service
                     id_User = userId,
                     Amount = amount,
                     TransactionType = transactionType,
+                    Description = $"Internal coin add: {transactionType}",
                     BalanceAfter = user.Coins
                 };
 
@@ -197,6 +199,7 @@ namespace TestWebApi321.Service
                     id_User = userId,
                     Amount = -amount,
                     TransactionType = "purchase",
+                    Description = "Purchase deduction",
                     BalanceAfter = user.Coins
                 };
 

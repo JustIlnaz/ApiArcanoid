@@ -7,6 +7,7 @@ namespace TestWebApi321.Models
         [Key]
         public int id_User { get; set; }
         public string Name { get; set; }
+        public string Description { get; set; } = string.Empty;
         public long Coins { get; set; } = 0;
         public int HighScore { get; set; } = 0;
         public DateTime CreatedAt { get; set; } = DateTime.UtcNow;

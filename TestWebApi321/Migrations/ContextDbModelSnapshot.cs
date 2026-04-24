@@ -39,10 +39,6 @@ namespace TestWebApi321.Migrations
                     b.Property<DateTime>("CreatedAt")
                         .HasColumnType("timestamp with time zone");
 
-                    b.Property<string>("Description")
-                        .IsRequired()
-                        .HasColumnType("text");
-
                     b.Property<string>("TransactionType")
                         .IsRequired()
                         .HasColumnType("text");
@@ -51,8 +47,6 @@ namespace TestWebApi321.Migrations
                         .HasColumnType("integer");
 
                     b.HasKey("id_Coin");
-
-                    b.HasIndex("id_User");
 
                     b.ToTable("Coins");
                 });
@@ -87,8 +81,6 @@ namespace TestWebApi321.Migrations
                         .HasColumnType("integer");
 
                     b.HasKey("id_GameSession");
-
-                    b.HasIndex("id_User");
 
                     b.ToTable("GameSessions");
                 });
@@ -130,10 +122,6 @@ namespace TestWebApi321.Migrations
                     b.Property<DateTime>("CreatedAt")
                         .HasColumnType("timestamp with time zone");
 
-                    b.Property<string>("Description")
-                        .IsRequired()
-                        .HasColumnType("text");
-
                     b.Property<string>("ImageUrl")
                         .IsRequired()
                         .HasColumnType("text");
@@ -170,10 +158,6 @@ namespace TestWebApi321.Migrations
                     b.Property<DateTime>("CreatedAt")
                         .HasColumnType("timestamp with time zone");
 
-                    b.Property<string>("Description")
-                        .IsRequired()
-                        .HasColumnType("text");
-
                     b.Property<int>("HighScore")
                         .HasColumnType("integer");
 
@@ -183,9 +167,6 @@ namespace TestWebApi321.Migrations
                     b.Property<string>("Name")
                         .IsRequired()
                         .HasColumnType("text");
-
-                    b.Property<int>("Role_id")
-                        .HasColumnType("integer");
 
                     b.HasKey("id_User");
 
@@ -219,28 +200,6 @@ namespace TestWebApi321.Migrations
                     b.HasIndex("id_User");
 
                     b.ToTable("UserSkins");
-                });
-
-            modelBuilder.Entity("TestWebApi321.Models.Coin", b =>
-                {
-                    b.HasOne("TestWebApi321.Models.User", "User")
-                        .WithMany()
-                        .HasForeignKey("id_User")
-                        .OnDelete(DeleteBehavior.Cascade)
-                        .IsRequired();
-
-                    b.Navigation("User");
-                });
-
-            modelBuilder.Entity("TestWebApi321.Models.GameSession", b =>
-                {
-                    b.HasOne("TestWebApi321.Models.User", "User")
-                        .WithMany()
-                        .HasForeignKey("id_User")
-                        .OnDelete(DeleteBehavior.Cascade)
-                        .IsRequired();
-
-                    b.Navigation("User");
                 });
 
             modelBuilder.Entity("TestWebApi321.Models.Login", b =>
